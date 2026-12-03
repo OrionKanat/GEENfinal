@@ -1,0 +1,4 @@
+# Configure the upload endpoint; JWT verification is disabled because device authentication occurs in the database RPC.
+[functions.upload-catches]
+# The ESP32 uses x-device-key rather than a user JWT.
+verify_jwt = false
