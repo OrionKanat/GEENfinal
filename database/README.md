@@ -260,6 +260,19 @@ still need explicit testing.
 
 These tests confirm the website registration and simulated device upload paths. They do not yet verify the complete physical ESP32 button-to-website process.
 
+## Files
+Run numbered SQL in order only on a fresh disposable Supabase project with Auth and extensions available. Do not run on the working project. The snapshot has not been restored or integration-tested. Run as postgres; apply permissions before exposing the project. The existing Auth trigger name may conflict on a nonempty project.
+- 001_schema: tables, constraints, extensions, view
+- 002_fish_types: verified standard species seed
+- 003_database_functions: all eleven RPC/trigger definitions
+- 004_permissions: RLS and role grants reconstructed from live ACLs
+- 005_indexes: nonconstraint indexes, including duplicate protection
+- 006_triggers: Auth profile and observation location triggers
+- supabase/functions/upload-catches/index.ts: deployed source
+- docs/INTEGRATION.md: firmware and website contract
+- docs/REVIEW.md: limitations and security findings
+Edge Function gateway JWT verification is disabled in the deployed version. Device authentication is performed inside the function/RPC. See integration notes. Do not expose the service role key to clients.
+
 ## API references
 
 - [ESP32 upload contract](ESP32_INTEGRATION.md)
